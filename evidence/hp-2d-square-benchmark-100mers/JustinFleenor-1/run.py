@@ -99,9 +99,9 @@ CARD_GROUPS = [
     ([i for i in range(58, 65) if i % 2 == 1], 3),
     ([i for i in range(76, 83) if i % 2 == 0], 4),
     ([i for i in range(76, 83) if i % 2 == 1], 3),
-    ([i for i in range(35, 65) if S100A[i] == "H" and i % 2 == 0], 13),
-    ([i for i in range(35, 65) if S100A[i] == "H" and i % 2 == 1], 13),
-    ([i for i in range(15, 27) if S100A[i] == "H" and i % 2 == 0], 5),
+    ([i for i in range(35, 65) if S100A[i] == "H" and i % 2 == 0], 14),
+    ([i for i in range(35, 65) if S100A[i] == "H" and i % 2 == 1], 12),
+    ([i for i in range(15, 27) if S100A[i] == "H" and i % 2 == 0], 4),
     ([i for i in range(15, 27) if S100A[i] == "H" and i % 2 == 1], 6),
     ([16, 88], 2),
     ([i for i in range(6, 100) if S100A[i] == "H" and ROLES[i] != "pl" and i % 2 == 0], 15),
@@ -673,6 +673,8 @@ def generate_halves_21():
             else:
                 l0 += pop_e[ge3] + pop_e[eq4]
                 l1 += pop_o[ge3] + pop_o[eq4]
+        if depth & 1:
+            l0, l1 = l1, l0
         I0i = I0.astype(np.int32)
         I1i = I1.astype(np.int32)
         return (I0i + l0 <= 14) & (I1i + l1 <= 14) & (I0i + l0 + I1i + l1 <= I_MAX)
